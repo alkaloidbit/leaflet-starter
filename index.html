@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
@@ -7,7 +7,25 @@
         <title>Leaflet Starter</title>
     </head>
     <body>
-        <div id="map"></div>
+        <div id="map">
+            <div id="search">
+                <label for="search-box text-3xl font-bold underline">COMMUNE</label>
+                <span class="after"
+                    ><input
+                        class="search-box"
+                        type="text"
+                        name="search-box"
+                        id="search-box"
+                        placeholder="Ex. : Fontainebleau"
+                /></span>
+                <div class="suggestion">
+                    <ul class="suggestion-list" id="suggestion-list"></ul>
+                </div>
+                <div class="courses">
+                    <ul class="course-list"></ul>
+                </div>
+            </div>
+        </div>
         <script type="module" src="/src/main.ts"></script>
     </body>
 </html>

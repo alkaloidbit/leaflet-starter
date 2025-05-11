@@ -1,11 +1,85 @@
 html,
 body {
-  height: 100%;
-  padding: 0;
-  margin: 0;
+    height: 100%;
+    padding: 0;
+    margin: 0;
 }
 
 #map {
-  z-index: 0;
-  height: 100%;
+    z-index: 0;
+    height: 100%;
+}
+#map #search {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1000;
+    background-color: white;
+    padding: 1rem;
+    border-radius: 5px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    width: 20%;
+    height: 93%;
+    cursor: default;
+    display: flex;
+    flex-direction: column;
+    -webkit-user-drag: none;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: -moz-none;
+    -ms-user-select: none;
+    user-select: none;
+}
+#map #search label {
+    text-align: left;
+    width: 100%;
+    margin: 0rem 1rem;
+}
+#map #search .after .search-box {
+    width: 85%;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    padding: 1rem 2.5%;
+    margin: 0rem 1rem;
+    position: relative;
+}
+#map #search .after {
+    position: relative;
+}
+#map #search .after::after {
+    content: '';
+    position: absolute;
+    top: 25%;
+    right: 1.5rem;
+    background-image: url(https://tad.iledefrance-mobilites.fr/wp-content/uploads/2023/06/pin.png);
+    background-size: contain; /* Remplacez la valeur par celle souhaitée */
+    background-position: center;
+    width: 25px; /* Largeur de la zone de l'élément ::after */
+    height: 25px; /* Hauteur de la zone de l'élément ::after */
+}
+
+#map #search .suggestion {
+    position: relative;
+}
+
+#map #search .suggestion ul.suggestion-list {
+    width: 80%;
+    position: absolute;
+    top: -0.7rem;
+    left: 1rem;
+    z-index: 1001;
+    background-color: white;
+    padding-left: 0;
+}
+#map #search .suggestion ul.suggestion-list li.suggestion-item {
+    list-style: none;
+    padding: 5px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+    text-align: left;
+}
+
+#map #search .suggestion ul.suggestion-list li.suggestion-item:hover {
+    background-color: #ccc;
 }
