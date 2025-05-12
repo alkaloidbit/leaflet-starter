@@ -1,8 +1,13 @@
 import './style.css';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-
+import { fetchPlaces } from './fetchPlaces';
 L.Icon.Default.imagePath = 'img/icon/';
+
+const API_URL = 'http://local.archistory.test/wp-json/wp/v2/courses';
+const spinner = document.getElementById('loading-spinner');
+const coursesList = document.getElementById('courses-list');
+const searchBox = document.getElementById('search-box');
 
 const map = L.map('map').setView([48.8534951, 2.3483915], 7);
 map.zoomControl.setPosition('topright');
@@ -12,8 +17,6 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
     minZoom: 7,
     attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
 }).addTo(map);
-
-const searchBox = document.getElementById('search-box');
 
 // GeoJson Departement
 fetch('/leaflet-starter/contour-des-departements.geojson')
@@ -61,15 +64,12 @@ fetch('/leaflet-starter/contour-des-departements.geojson')
     .catch((error) => console.error('Error loading GeoJson:', error));
 
 // Parcours et POI
-fetch('http://local.archistory.test/wp-json/wp/v2/courses', {
-    method: 'GET',
-    headers: {
-        'Content-Type': 'application/json',
-    },
-})
-    .then((response) => response.json())
-    .then((data) => {
-        console.log(data);
+async function loadPlaces() {
+    // Show spinner
+    spinner.classList.remove('hidden');
+
+    try {
+        const data = await fetchPlaces(API_URL);
         const courses = document.getElementById('courses-list');
         data.forEach((course) => {
             const courseElement = document.createElement('div');
@@ -77,6 +77,7 @@ fetch('http://local.archistory.test/wp-json/wp/v2/courses', {
                 'class',
                 'course mb-4 p-4 bg-white rounded-lg shadow border'
             );
+
             courseElement.innerHTML = `
               <h2 class="text-lg font-bold mb-2">${course.title.rendered}</h2>
             `;
@@ -112,7 +113,14 @@ fetch('http://local.archistory.test/wp-json/wp/v2/courses', {
             }
             courses.appendChild(courseElement);
         });
-    });
+    } catch (error) {
+        console.error('Error fetchig places:', error);
+    } finally {
+        spinner?.classList.add('hidden');
+    }
+}
+
+loadPlaces();
 
 searchBox.addEventListener('input', function () {
     const searchBoxValue = searchBox.value;

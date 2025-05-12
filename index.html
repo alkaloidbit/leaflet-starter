@@ -52,15 +52,17 @@
                         </button>
                     </div>
                 </form>
-                <h1 class="text-6xl font-bold">HELLO WORLD</h1>
                 <div class="suggestions">
                     <ul
                         class="absolute w-full mt-1 bg-white rounded-sm shadow-lg max-h-60 overflow-y-auto z-10 hidden"
                         id="suggestions-list"
                     ></ul>
                 </div>
-                <div id="courses-list" class="h-full overflow-y-auto shadow-lg">
-                    <div id="loading-spinner" class="hidden">
+                <div id="courses-list" class="h-full overflow-y-auto relative w-full shadow-lg">
+                    <div
+                        id="loading-spinner"
+                        class="hidden absolute inset-0 flex items-center justify-center"
+                    >
                         <div
                             class="spinner w-8 h-8 border-4 border-t-blue-500 border-gray-300 rounded-full animate-spin"
                         ></div>
