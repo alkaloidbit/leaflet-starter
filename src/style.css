@@ -1,4 +1,9 @@
 @import 'tailwindcss';
+@plugin '@tailwindcss/forms';
+@import 'flowbite/src/themes/default';
+@plugin 'flowbite/plugin';
+@source "../node_modules/flowbite";
+@source "../src/main.ts";
 
 html,
 body {
@@ -64,6 +69,7 @@ body {
 #map #search .suggestion {
     position: relative;
 }
+/*
 
 #map #search .suggestion ul.suggestion-list {
     width: 80%;
@@ -85,3 +91,4 @@ body {
 #map #search .suggestion ul.suggestion-list li.suggestion-item:hover {
     background-color: #ccc;
 }
+*/

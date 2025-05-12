@@ -11,12 +11,14 @@
   "author": "Yasunori Kirimoto",
   "license": "ISC",
   "devDependencies": {
+    "@tailwindcss/forms": "^0.5.10",
     "typescript": "^5.1.6",
     "vite": "^5.4.19"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.6",
     "@types/leaflet": "^1.9.3",
+    "flowbite": "^3.1.2",
     "leaflet": "^1.9.4",
     "tailwindcss": "^4.1.6"
   }

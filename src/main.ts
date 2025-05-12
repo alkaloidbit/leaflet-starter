@@ -15,6 +15,52 @@ L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png', {
 
 const searchBox = document.getElementById('search-box');
 
+// GeoJson Departement
+fetch('/leaflet-starter/contour-des-departements.geojson')
+    .then((response) => response.json())
+    .then((geojsonData) => {
+        const geoJsonLayer = L.geoJSON(geojsonData, {
+            style: {
+                color: 'blue',
+                opacity: 0.1,
+                weight: 2,
+                fillColor: '#f03',
+                fillOpacity: 0.1,
+            },
+            onEachFeature: (feature, layer) => {
+                if (feature.properties && feature.properties.nom) {
+                    layer.bindPopup(
+                        '<b>Code: </b>' +
+                            feature.properties.code +
+                            '<br><b>Nom: </b>' +
+                            feature.properties.nom
+                    );
+                }
+            },
+        }).addTo(map);
+        map.fitBounds(geoJsonLayer.getBounds());
+
+        document.getElementById('search-box-button').addEventListener('click', (e) => {
+            e.preventDefault();
+            const input = document.getElementById('search-box').value.toLowerCase();
+
+            // Find the matching feature
+            const matchedFeature = geojsonData.features.find(
+                (feature) => feature.properties.nom.toLowerCase() === input
+            );
+
+            if (matchedFeature) {
+                // Zoom to the bounds of the matched feature
+                const bounds = L.geoJSON(matchedFeature).getBounds();
+                map.fitBounds(bounds);
+            } else {
+                alert('Department not found!');
+            }
+        });
+    })
+    .catch((error) => console.error('Error loading GeoJson:', error));
+
+// Parcours et POI
 fetch('http://local.archistory.test/wp-json/wp/v2/courses', {
     method: 'GET',
     headers: {
@@ -24,6 +70,48 @@ fetch('http://local.archistory.test/wp-json/wp/v2/courses', {
     .then((response) => response.json())
     .then((data) => {
         console.log(data);
+        const courses = document.getElementById('courses-list');
+        data.forEach((course) => {
+            const courseElement = document.createElement('div');
+            courseElement.setAttribute(
+                'class',
+                'course mb-4 p-4 bg-white rounded-lg shadow border'
+            );
+            courseElement.innerHTML = `
+              <h2 class="text-lg font-bold mb-2">${course.title.rendered}</h2>
+            `;
+
+            if (course.places && course.places.length > 0) {
+                const placesList = document.createElement('ul');
+                placesList.setAttribute(
+                    'class',
+                    'places-list places-list list-disc pl-6 text-sm text-gray-600'
+                );
+
+                const placesLayer = L.layerGroup();
+
+                course.places.forEach((place) => {
+                    const placeItem = document.createElement('li');
+                    placeItem.textContent = place.title; // Display place name
+                    placesList.appendChild(placeItem);
+
+                    // Marker for each POI
+                    const marker = L.marker([place.acf.latitude, place.acf.longitude]).bindPopup(
+                        place.title
+                    );
+                    placesLayer.addLayer(marker);
+                });
+
+                placesLayer.addTo(map);
+                courseElement.appendChild(placesList);
+            } else {
+                // Optional: Add a message if no places exist
+                const noPlacesMessage = document.createElement('p');
+                noPlacesMessage.textContent = 'No places listed.';
+                courseElement.appendChild(noPlacesMessage);
+            }
+            courses.appendChild(courseElement);
+        });
     });
 
 searchBox.addEventListener('input', function () {
@@ -42,7 +130,8 @@ searchBox.addEventListener('input', function () {
         )
             .then((response) => response.json())
             .then((data) => {
-                const suggestion = document.getElementById('suggestion-list');
+                const suggestion = document.getElementById('suggestions-list');
+                suggestion.classList.remove('hidden');
                 while (suggestion.firstChild) {
                     suggestion.removeChild(suggestion.firstChild);
                 }
@@ -50,7 +139,10 @@ searchBox.addEventListener('input', function () {
                 data.features.forEach((feature) => {
                     // add li to suggestion-list
                     const li = document.createElement('li');
-                    li.setAttribute('class', 'suggestion-item');
+                    li.setAttribute(
+                        'class',
+                        'px-4 py-2 hover:bg-gray-100 cursor-pointer suggestion-item'
+                    );
                     li.setAttribute('id', feature.properties.label);
                     li.innerHTML = feature.properties.label;
                     suggestion.appendChild(li);
@@ -66,6 +158,7 @@ searchBox.addEventListener('input', function () {
                             [feature.geometry.coordinates[1], feature.geometry.coordinates[0]],
                             9
                         );
+                        suggestion.classList.add('hidden');
                     });
                 });
             });
