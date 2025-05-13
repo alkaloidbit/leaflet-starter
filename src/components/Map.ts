@@ -2,8 +2,10 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 L.Icon.Default.imagePath = 'img/icon/';
 
-export default function initMap(containerId) {
-    const map = L.map(containerId).setView([48.8534951, 2.3483915], 7);
+let map;
+
+export function initMap(containerId) {
+    map = L.map(containerId).setView([48.8534951, 2.3483915], 7);
     map.zoomControl.setPosition('topright');
 
     // Add a tile layer
@@ -14,4 +16,13 @@ export default function initMap(containerId) {
     }).addTo(map);
 
     return map; // Return the map instance for further use
+}
+
+export function zoomToCoordinates([lng, lat]) {
+    console.log(lng, lat);
+    map.setView([lat, lng], 12); // Adjust the zoom level as needed
+}
+
+export function zoomToBounds(bounds) {
+    map.fitBounds(bounds);
 }
