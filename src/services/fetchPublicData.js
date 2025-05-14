@@ -6,7 +6,7 @@ import L from 'leaflet';
 export async function fetchCityData(cityName) {
     try {
         const response = await fetch(
-            `${PUBLIC_DATA_API_URL}?q=${cityName}&limit=3&autocomplete=1&type=municipality`,
+            `${PUBLIC_DATA_API_URL}?q=${cityName}&limit=5&autocomplete=1&type=municipality`,
             {
                 method: 'GET',
                 headers: {
@@ -38,7 +38,6 @@ export async function fetchDepartmentData() {
 export default async function searchLocation(query) {
     const trimmedQuery = query.trim().toLowerCase();
 
-    console.log('trimmedQuery:', trimmedQuery);
     try {
         // Fetch both data sources
         const [cityData, departmentData] = await Promise.all([
@@ -46,39 +45,36 @@ export default async function searchLocation(query) {
             fetchDepartmentData(),
         ]);
 
-        console.log('cityData:', cityData);
-        console.log('departmentData:', departmentData);
-        // Check if the query matches a city
-        const cityMatch = cityData.find(
-            (feature) => feature.properties.label.toLowerCase() === trimmedQuery
-        );
+        const cityMatches = cityData;
 
-        console.log('cityMatch:', cityMatch);
         // Check if the query matches a department
-        const departmentMatch = departmentData.find(
-            (feature) => feature.properties.nom.toLowerCase() === trimmedQuery
+        const departmentMatch = departmentData.filter((feature) =>
+            feature.properties.nom.toLowerCase().includes(trimmedQuery)
         );
 
-        console.log('departmentMatch:', departmentMatch);
-        if (cityMatch) {
-            const { geometry, properties } = cityMatch;
+        const formatedCityMatches = cityMatches.map((city) => {
+            const { properties, geometry } = city;
             return {
                 type: 'city',
                 name: properties.label,
                 coordinates: geometry.coordinates,
             };
-        }
+        });
 
-        if (departmentMatch) {
-            const { geometry, properties } = departmentMatch;
-            const bounds = L.geoJSON(departmentMatch).getBounds();
+        const formatedDepartmentMatch = departmentMatch.map((department) => {
             return {
                 type: 'department',
-                name: properties.nom,
-                bounds: bounds,
+                name: department.properties.nom,
+                code: department.properties.code,
+                bounds: L.geoJSON(department).getBounds(),
             };
-        }
+        });
 
+        const results = [...formatedCityMatches, ...formatedDepartmentMatch];
+
+        if (results.length > 0) {
+            return results;
+        }
         // If no match is found
         return null;
     } catch (error) {

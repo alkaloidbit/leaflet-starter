@@ -1,9 +1,9 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
-@import 'flowbite/src/themes/default';
-@plugin 'flowbite/plugin';
-@source "../node_modules/flowbite";
-@source "../src/main.ts";
+/* @import 'flowbite/src/themes/default'; */
+/* @plugin 'flowbite/plugin'; */
+/* @source "../node_modules/flowbite"; */
+/* @source "../src/main.ts"; */
 
 html,
 body {
@@ -16,7 +16,7 @@ body {
     z-index: 0;
     height: 100%;
 }
-#map #search {
+#search {
     position: absolute;
     top: 10px;
     left: 10px;
@@ -36,35 +36,4 @@ body {
     -moz-user-select: -moz-none;
     -ms-user-select: none;
     user-select: none;
-}
-#map #search label {
-    text-align: left;
-    width: 100%;
-    margin: 0rem 1rem;
-}
-#map #search .after .search-box {
-    width: 85%;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    padding: 1rem 2.5%;
-    margin: 0rem 1rem;
-    position: relative;
-}
-#map #search .after {
-    position: relative;
-}
-#map #search .after::after {
-    content: '';
-    position: absolute;
-    top: 25%;
-    right: 1.5rem;
-    background-image: url(https://tad.iledefrance-mobilites.fr/wp-content/uploads/2023/06/pin.png);
-    background-size: contain; /* Remplacez la valeur par celle souhaitée */
-    background-position: center;
-    width: 25px; /* Largeur de la zone de l'élément ::after */
-    height: 25px; /* Hauteur de la zone de l'élément ::after */
-}
-
-#map #search .suggestion {
-    position: relative;
 }

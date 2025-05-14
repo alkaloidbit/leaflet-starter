@@ -24,6 +24,7 @@ async function handleSearch(query) {
         console.log('No results found for your search.');
     }
 }
+
 export default async function App() {
     try {
         showLoader();

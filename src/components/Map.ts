@@ -24,5 +24,6 @@ export function zoomToCoordinates([lng, lat]) {
 }
 
 export function zoomToBounds(bounds) {
+    console.log(bounds);
     map.fitBounds(bounds);
 }
