@@ -1,9 +1,11 @@
 @import 'tailwindcss';
 @plugin '@tailwindcss/forms';
-/* @import 'flowbite/src/themes/default'; */
-/* @plugin 'flowbite/plugin'; */
-/* @source "../node_modules/flowbite"; */
-/* @source "../src/main.ts"; */
+@import 'flowbite/src/themes/default';
+@plugin 'flowbite/plugin';
+@source "../node_modules/flowbite";
+@import 'leaflet.markercluster/dist/MarkerCluster.css';
+@import 'leaflet.markercluster/dist/MarkerCluster.Default.css';
+@source "../src/main.ts";
 
 html,
 body {

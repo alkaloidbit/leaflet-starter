@@ -1,3 +1,4 @@
+import NiceSelect from 'nice-select2';
 import searchLocation from '../services/fetchPublicData';
 import { zoomToBounds, zoomToCoordinates } from '../components/Map';
 
