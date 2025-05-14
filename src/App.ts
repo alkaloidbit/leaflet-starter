@@ -1,5 +1,4 @@
 import { initMap, zoomToCoordinates, zoomToBounds } from './components/Map';
-import addMarkers from './components/Markers';
 import fetchData from './services/api';
 import searchLocation from './services/fetchPublicData';
 import { showLoader, hideLoader } from './services/loader';

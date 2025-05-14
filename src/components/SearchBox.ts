@@ -46,7 +46,7 @@ function updateResultsList(results) {
             }
             listItem.setAttribute(
                 'class',
-                'result-item px-4 py-2 hover:bg-gray-100 cursor-pointer border-b last:border-none'
+                'result-item px-4 py-2 hover:bg-gray-100  cursor-pointer border-b border-gray-100 placeholder-gray-400 last:border-none'
             );
 
             // Add a click event to zoom the map when the result is clicked

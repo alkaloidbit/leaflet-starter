@@ -10,10 +10,10 @@ function truncateString(str, maxLength) {
 export default async function initCourse(index, data, map) {
     console.log('initCourses');
     const coursesContainer = document.getElementById('courses-container');
-    const course = `<a id="course-${index}" href="#" class="block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
-      <h5 class="mb-2 text-2xl font-bold tracking-tight text-gray-900 dark:text-white">${data.title.rendered}</h5>
+    const course = `<li><a id="course-${index}" href="#" class="block max-w-sm p-6 bg-white border border-gray-200 rounded-lg shadow-sm hover:bg-gray-100 dark:bg-gray-800 dark:border-gray-700 dark:hover:bg-gray-700">
+      <h5 class="mb-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white">${data.title.rendered}</h5>
       <p class="font-normal text-gray-700 dark:text-gray-400">${truncateString(data.content.rendered, 100)}</p>
-      </a>`;
+      </a></li>`;
     const courseElement = document.createRange().createContextualFragment(course);
     coursesContainer?.appendChild(courseElement);
 
@@ -21,7 +21,7 @@ export default async function initCourse(index, data, map) {
     const bounds = clusterlayer.getBounds();
 
     const courseCard = document.getElementById(`course-${index}`);
-    courseCard.addEventListener('click', () => {
+    courseCard?.addEventListener('click', () => {
         if (bounds.isValid()) {
             map.fitBounds(bounds);
         } else {
@@ -31,20 +31,21 @@ export default async function initCourse(index, data, map) {
 }
 
 const customDivIcon = L.divIcon({
-    html: `<div class="bg-blue-500 w-8 h-8 rounded-full border-2 border-white flex items-center justify-center">
-              <iconify-icon icon="mdi:home"></iconify-icon>
+    html: `<div class="bg-blue-500 w-8 h-8 text-white rounded-full border-2 border-white flex items-center justify-center">
+              <iconify-icon icon="mdi:map-marker"></iconify-icon>
            </div>`,
     className: '', // Keep it empty to avoid default Leaflet styles
     iconSize: [32, 32],
     iconAnchor: [16, 32],
 });
+
 function addMarkers(map, locations) {
-    const markers = L.markerClusterGroup();
+    const markers = L.featureGroup();
     locations.forEach((location) => {
         const marker = L.marker([location.acf.latitude, location.acf.longitude], {
             icon: customDivIcon,
         });
-        marker.bindPopup(`<b>${location.title}</b>`);
+        marker.bindTooltip(`<b>${location.title}</b>`);
 
         markers.addLayer(marker);
     });
